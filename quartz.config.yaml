@@ -1,0 +1,5 @@
+# 部落格設定：從 Quartz 預設值出發，只寫要改的地方
+extends: default
+configuration:
+  pageTitle: yenju 的 DevOps 學習筆記
+  locale: zh-TW
