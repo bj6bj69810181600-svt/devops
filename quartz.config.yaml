@@ -3,3 +3,5 @@ extends: default
 configuration:
   pageTitle: yenju 的 DevOps 學習筆記
   locale: zh-TW
+  # 網站網址（不含 https://）。repo 網站會放在 /devops 子路徑下，必須寫對，側邊欄連結才不會 404
+  baseUrl: bj6bj69810181600-svt.github.io/devops
