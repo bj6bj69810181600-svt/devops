@@ -246,12 +246,6 @@ flowchart LR
 | 1 | `7e21444` | 新增 Git 上傳流程學習歷程 | 第一次上傳：這份學習歷程與兩張截圖 |
 | 2 | （commit 後填寫） | 填入步驟 4～7 的實際結果 | 練習修改已上傳的檔案，再 add → commit → push |
 
-## 反思
-
-- 這次最大的收穫：
-- 最不熟悉、還需要練習的指令：
-- 我對 add → commit → push 三個步驟的理解：
-
 <!-- related:start -->
 ## 延伸閱讀
 - [[git-7-steps-and-glossary]] — 這 7 個步驟的整理與名詞解釋
