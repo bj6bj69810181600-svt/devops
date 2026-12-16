@@ -3,6 +3,7 @@ title: Git 上傳 GitHub 的 7 個步驟與名詞解釋
 date: 2026-12-14
 tags:
   - devops/git
+  - blog
 description: 從安裝 Git 到在 GitHub 網頁看到檔案的 7 個步驟操作，以及 commit、節點、HEAD、origin、暫存區等常見名詞的白話解釋。
 draft: false
 ---
