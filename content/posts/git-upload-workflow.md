@@ -249,3 +249,7 @@ flowchart LR
 - 最不熟悉、還需要練習的指令：
 - 我對 add → commit → push 三個步驟的理解：
 
+<!-- related:start -->
+## 延伸閱讀
+- [[git-7-steps-and-glossary]] — 這 7 個步驟的整理與名詞解釋
+<!-- related:end -->
