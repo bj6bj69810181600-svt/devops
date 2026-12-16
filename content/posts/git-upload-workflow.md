@@ -103,7 +103,7 @@ flowchart LR
   - `.git` 存放所有版本紀錄，刪掉就等於刪掉歷史。
   - Untracked（紅色）代表 git 看到了檔案，但還沒被指定要上傳。
 
-## 步驟 4：指定要上傳的檔案（git add）
+## 步驟 4：指定要上傳的檔案（git add） ✅
 
 - **目的**：從所有檔案中，挑出這一次要上傳的檔案，放進暫存區。
 - **本次指定的檔案**：這份學習歷程，加上文中用到的兩張截圖（不加的話，GitHub 上的文章會缺圖）
@@ -115,10 +115,19 @@ flowchart LR
   git status
   ```
 - **預期結果**：`git status` 裡，這三個檔案出現在 **Changes to be committed** 底下，變成綠色；其他檔案還是紅色。
-- **實際結果**：（執行後填寫）
+- **實際結果**：
+  - 第一次只 add 了文章，`git status` 顯示一個綠色的 `new file`，兩張截圖還在紅色清單裡；補 add 兩張圖後，三個檔案都變綠色：
+    ```
+    Changes to be committed:
+            new file:   content/attachments/2026-12-14-git-login-success.png
+            new file:   content/attachments/2026-12-14-github-noreply-email.png
+            new file:   content/posts/git-upload-workflow.md
+    ```
+  - add 時出現黃色 warning：`LF will be replaced by CRLF the next time Git touches it`。這不是錯誤，是 Windows 和 Linux 換行字元不同的提醒。
+  - `content/private/`、`content/raw/` 雖然出現在紅色清單，但 `.gitignore` 只允許裡面的 `README.md` 被加入，私人資料不會上傳。
 - **觀念**：`git add 檔名` 只加一個檔案；`git add .` 是加入全部。只加需要的，可以避免不小心上傳不該公開的東西。
 
-## 步驟 5：這一次上傳先到這裡為止（git commit）
+## 步驟 5：這一次上傳先到這裡為止（git commit） ✅
 
 - **目的**：把暫存區的內容打包成一個版本，並寫下這一版做了什麼。
 - **指令**：
@@ -130,10 +139,24 @@ flowchart LR
   ```
   git log --oneline
   ```
-- **實際結果**：（執行後填寫）
+- **實際結果**：
+  ```
+  [main (root-commit) 7e21444] 新增 Git 上傳流程學習歷程
+   3 files changed, 206 insertions(+)
+   create mode 100644 content/attachments/2026-12-14-git-login-success.png
+   create mode 100644 content/attachments/2026-12-14-github-noreply-email.png
+   create mode 100644 content/posts/git-upload-workflow.md
+  ```
+  ```
+  git log --oneline
+  7e21444 (HEAD -> main) 新增 Git 上傳流程學習歷程
+  ```
+  - `root-commit`：這個資料夾的第一個版本。
+  - `7e21444`：這個版本的編號。
+  - `HEAD -> main`：HEAD 是「目前位置」的標記，代表我現在站在 main 分支的最新版本上。
 - **觀念**：commit 只存在自己電腦裡，還沒有上傳。註解要寫清楚，以後才找得到這一版改了什麼。
 
-## 步驟 6：把 commit 上傳到 repository（git push）
+## 步驟 6：把 commit 上傳到 repository（git push） ✅
 
 - **6-1 先在 GitHub 建立空的儲存庫**：
   1. GitHub 網頁右上角「+」→ **New repository**
@@ -148,19 +171,30 @@ flowchart LR
   git push -u origin main
   ```
 - **預期結果**：最後出現 `branch 'main' set up to track 'origin/main'`。
-- **實際結果**：（執行後填寫）
+- **實際結果**：
+  - 建立儲存庫之前先打開網址，看到 GitHub 的 **404** 頁面。原因是儲存庫還不存在；在網頁建好 `devops` 儲存庫後就不再是 404。
+  - push 成功：
+    ```
+    Writing objects: 100% (8/8), 56.47 KiB | 14.12 MiB/s, done.
+    To https://github.com/bj6bj69810181600-svt/devops.git
+     * [new branch]      main -> main
+    branch 'main' set up to track 'origin/main'.
+    ```
+  - 因為步驟 2 已經用 credential manager 登入，push 時不需要再輸入密碼。
 - **觀念**：
   - `remote add origin`：告訴 git 雲端儲存庫的網址，取名叫 origin。只要設一次。
   - `push -u origin main`：把 main 分支推上去；`-u` 讓之後只打 `git push` 就好。
 
-## 步驟 7：到 GitHub 網頁確認
+## 步驟 7：到 GitHub 網頁確認 ✅
 
 - **做法**：打開 `https://github.com/bj6bj69810181600-svt/devops`
 - **確認項目**：
-  - [ ] 看得到 `content` 資料夾，點進 `posts` 有 `git-upload-workflow.md`，`attachments` 有兩張截圖
-  - [ ] 點開檔案，內容和流程圖正常顯示
-  - [ ] 上方顯示 commit 註解「新增 Git 上傳流程學習歷程」
-- **實際結果**：（確認後填寫）
+  - [x] 儲存庫根目錄看得到 `content` 資料夾，顯示 **1 Commit**
+  - [x] 點進 `posts` 有 `git-upload-workflow.md`，`attachments` 有兩張截圖
+  - [x] 點開檔案，內容和流程圖正常顯示
+  - [x] 點「1 Commit」，看到註解「新增 Git 上傳流程學習歷程」和編號 `7e21444`
+- **實際結果**：儲存庫已公開在 GitHub 上，根目錄有 `content` 資料夾，紀錄為 1 個 commit。其他項目由我自己逐項確認打勾。
+- **觀念**：文中的 `![[圖片]]` 是 Obsidian 語法，GitHub 網頁可能不會顯示圖片；之後用 Quartz 產生網站時才會正常出現。
 
 ---
 
@@ -192,15 +226,26 @@ flowchart LR
 
 ## 遇到的問題與解決
 
-| 問題 | 解決方法 |
-|---|---|
-| 不知道 Obsidian 要不要帳號 | 查證後確認不需要，帳號只用於付費的 Sync、Publish |
-| 打開 Obsidian 時進到預設的範例保管庫 | 用「管理保管庫 → 開啟資料夾作為保管庫」改開 `content` 資料夾 |
-| 公開 repo 會露出 email | 開啟 GitHub 的 email 隱私，改用 noreply 地址 |
-| 私人筆記可能被上傳 | 用 `.gitignore` 排除 `private/`、`raw/` |
+| 問題                               | 解決方法                                      |
+| -------------------------------- | ----------------------------------------- |
+| 不知道 Obsidian 要不要帳號               | 查證後確認不需要，帳號只用於付費的 Sync、Publish            |
+| 打開 Obsidian 時進到預設的範例保管庫          | 用「管理保管庫 → 開啟資料夾作為保管庫」改開 `content` 資料夾     |
+| 公開 repo 會露出 email                | 開啟 GitHub 的 email 隱私，改用 noreply 地址        |
+| 私人筆記可能被上傳                        | 用 `.gitignore` 排除 `private/`、`raw/`       |
+| `git add` 出現 LF / CRLF 的 warning | 確認只是換行字元的提醒，不影響檔案內容                       |
+| 文章用了截圖，但只 add 了文章                | 用 `git status` 發現圖片還是紅色，補 `git add` 兩張圖   |
+| 打開儲存庫網址看到 404                    | 儲存庫還沒建立；在 GitHub 建好空的 `devops` 儲存庫後再 push |
+
+## 版本紀錄
+
+| 版本 | 編號 | 註解 | 內容 |
+|---|---|---|---|
+| 1 | `7e21444` | 新增 Git 上傳流程學習歷程 | 第一次上傳：這份學習歷程與兩張截圖 |
+| 2 | （commit 後填寫） | 填入步驟 4～7 的實際結果 | 練習修改已上傳的檔案，再 add → commit → push |
 
 ## 反思
 
 - 這次最大的收穫：
 - 最不熟悉、還需要練習的指令：
 - 我對 add → commit → push 三個步驟的理解：
+
