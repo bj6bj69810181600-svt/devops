@@ -162,6 +162,8 @@ git push
 | **root-commit** | 第一個 commit，沒有父節點 |
 | **commit 訊息（`-m`）** | 寫給未來自己看的註解，說明這一版改了什麼 |
 | **`git log`** | 查看版本歷史；加 `--oneline` 一版一行，加 `--graph` 畫成樹狀 |
+| **diff** | 比較兩個版本差在哪，紅色是刪掉、綠色是加上（`git diff` 看還沒 add 的修改，`git diff --staged` 看已經 add 的） |
+| **revert** | 新增一個版本來撤回某次修改，舊紀錄保留，不會刪除歷史 |
 
 ### 分支與標籤
 
@@ -205,6 +207,8 @@ git status                        查看檔案狀態
 git add 檔名                       加入暫存區
 git commit -m "註解"               打包版本
 git log --oneline --graph --all   查看版本樹
+git diff                          比較還沒 add 的修改
+git revert HEAD --no-edit         新增一個版本撤回上一次 commit
 git remote add origin 網址         連結 GitHub（第一次）
 git push -u origin main           第一次上傳
 git push                          之後的上傳
