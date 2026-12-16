@@ -125,6 +125,7 @@ flowchart LR
     ```
   - add 時出現黃色 warning：`LF will be replaced by CRLF the next time Git touches it`。這不是錯誤，是 Windows 和 Linux 換行字元不同的提醒。
   - `content/private/`、`content/raw/` 雖然出現在紅色清單，但 `.gitignore` 只允許裡面的 `README.md` 被加入，私人資料不會上傳。
+    （補充：以上是 2026-12-14 當時的結構。之後已改為整個 devops 資料夾當 Obsidian 保管庫，raw、wiki、private、templates 移到根目錄，與 content 平行，只有 content 會發布。）
 - **觀念**：`git add 檔名` 只加一個檔案；`git add .` 是加入全部。只加需要的，可以避免不小心上傳不該公開的東西。
 
 ## 步驟 5：這一次上傳先到這裡為止（git commit） ✅
@@ -235,6 +236,8 @@ flowchart LR
 | `git add` 出現 LF / CRLF 的 warning | 確認只是換行字元的提醒，不影響檔案內容                       |
 | 文章用了截圖，但只 add 了文章                | 用 `git status` 發現圖片還是紅色，補 `git add` 兩張圖   |
 | 打開儲存庫網址看到 404                    | 儲存庫還沒建立；在 GitHub 建好空的 `devops` 儲存庫後再 push |
+
+（補充：以上是 2026-12-14 當時的結構。之後已改為整個 devops 資料夾當 Obsidian 保管庫，raw、wiki、private、templates 移到根目錄，與 content 平行，只有 content 會發布。）
 
 ## 版本紀錄
 
