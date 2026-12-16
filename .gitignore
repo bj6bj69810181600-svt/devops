@@ -45,6 +45,7 @@ client_secret*.json
 *.secret
 /secrets/
 # Obsidian 本機設定（根目錄 vault 用；content/.obsidian 已在上方）
+/.obsidian/
 /.obsidian/workspace*.json
 /.obsidian/cache
 /.trash/
