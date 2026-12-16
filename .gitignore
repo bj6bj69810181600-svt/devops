@@ -1,0 +1,57 @@
+# --- blog (setup.ps1) ---
+# Obsidian 個人狀態
+content/.obsidian/workspace*.json
+content/.obsidian/cache
+content/.trash/
+
+# 私人筆記與參考資料不上傳（公開 repo 任何人都看得到）
+content/private/*
+!content/private/README.md
+content/raw/*
+!content/raw/README.md
+
+# Quartz 安裝與建置產生的檔案
+node_modules/
+public/
+.quartz-cache/
+.quartz/
+tsconfig.tsbuildinfo
+.DS_Store
+
+# --- 課程規則（2026-12-16 補強）：搬移前後位置都保護 ---
+# 私人資料夾：根目錄（D2 搬移後）＋ content 內（搬移前）
+/raw/
+/private/
+/wiki/
+content/wiki/
+# 作業、匯出檔、草稿
+*.pdf
+/assignments/
+drafts/
+*.draft.md
+# 敏感資訊
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*.env
+credentials.json
+*-credentials.json
+*.credentials
+client_secret*.json
+*.secret
+/secrets/
+# Obsidian 本機設定（根目錄 vault 用；content/.obsidian 已在上方）
+/.obsidian/workspace*.json
+/.obsidian/cache
+/.trash/
+content/.obsidian/
+# 建置產物與暫存
+.quartz/
+public/
+node_modules/
+*.log
+Thumbs.db
