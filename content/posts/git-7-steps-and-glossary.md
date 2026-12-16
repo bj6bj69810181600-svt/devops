@@ -47,7 +47,10 @@ git --version
 git config --global user.name "GitHub帳號"
 git config --global user.email "noreply信箱"
 git config --global --list
+git config --global core.quotepath false
 ```
+
+`core.quotepath false` 讓 `git status` 等輸出直接顯示中文等非 ASCII 檔名，不會變成 `\345\260\217` 這種跳脫碼。它只改變 Git 顯示檔名的方式，不會解決所有中文編碼問題，例如 Windows PowerShell 5.1 讀取沒有 BOM 的 UTF-8 腳本時造成的 commit 訊息亂碼，就要用其他方法處理。
 
 建議先到 GitHub → Settings → Emails 開啟「Keep my email addresses private」，改用 noreply 信箱，公開的 repo 才不會露出真實 email。
 
