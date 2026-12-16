@@ -1,0 +1,126 @@
+# 部落格 + LLM Wiki 協作規則
+
+這份檔案是給 AI 代理（Claude Code、Codex、Cursor 等）看的工作守則。
+作者負責學習與寫文章；AI 是圖書館員與實作助手：整理資料、維護私人 wiki、協助發文與檢查。
+
+- 網站：Quartz v5 把 `content/` 建置成 HTML，經 GitHub Actions 部署到 GitHub Pages
+  （https://bj6bj69810181600-svt.github.io/devops/）
+- Obsidian vault：**整個 devops 資料夾**
+- GitHub repo 是**公開**的：任何被 commit 並 push 的檔案，任何人都看得到
+
+## 1. 三層資料夾
+
+| 路徑 | 用途 | 擁有者 | 公開？ | AI 可以做什麼 |
+|---|---|---|---|---|
+| `raw/` | 原始素材：講義、原始筆記、截圖、實作紀錄、作業、匯出 PDF | 作者 | ❌ 不進 Git | **只收不改**：可以讀、可以新增實作紀錄，不修改作者放入的原始檔 |
+| `wiki/` | 私人知識庫：一個概念一頁，跨課程共用 | AI | ❌ 不進 Git | 建立、更新、整理；每頁註明出處 |
+| `content/` | 公開文章與首頁 | 作者 | ✅ 建置成網站 | 只能做第 4 節允許的修改 |
+| `private/` | 私人草稿（`drafts/`）、舊腳本封存（`archive/`） | 作者 | ❌ 不進 Git | 不讀、不引用，除非作者要求 |
+| `templates/` | Obsidian 模板 | 作者 | Git 追蹤，但不建置成網站 | 不要動 |
+| `content/attachments/` | 公開文章用的圖片 | 作者 | ✅ | 不要刪除 |
+
+`raw/` 子資料夾：`materials/`（老師講義）、`screenshots/`（原始截圖）、`lab-records/`（實作紀錄）、`exports/`（文章匯出 PDF）、`assignments/`（小測驗與作業）。
+
+`wiki/` 結構：`index.md`（所有頁面目錄）、`log.md`（只往後追加的維護日誌）、`tags.md`（標籤字典）、`concepts/`、`sources/`。
+
+Quartz 程式碼（`quartz/`、`quartz.config.yaml`、`package.json` 等）、`.github/workflows/`：除非作者要求，不要修改。
+
+## 2. 命名規則
+
+- 文章檔名：英文 kebab-case，例如 `github-actions-cache.md`
+- 圖片：`YYYY-MM-DD-描述.png`，放在 `content/attachments/`
+- 概念頁：`wiki/concepts/<概念名稱>.md`，可以用中文或英文專有名詞
+- 實作紀錄：`raw/lab-records/YYYY-MM-DD-主題.md`
+
+## 3. 絕對不能公開的內容
+
+以下內容不得出現在 `content/`，也不得被 commit：
+
+- `raw/`、`wiki/`、`private/` 的任何檔案
+- 老師的課程講義（含浮水印的 PDF）、講義原文
+- 小測驗、作業
+- 未遮蔽的截圖（例如拍到視訊會議、瀏覽器分頁、桌面、通知）
+- GitHub 數字帳號 ID、email、Windows 使用者名稱、本機完整路徑
+- 金鑰、密碼、token、`.env`、憑證檔
+
+GitHub 公開帳號名稱和網站網址可以保留。
+
+**HTML 註解（`<!-- -->`）不是隱私保護**：註解內容一樣會被 commit 到公開 GitHub，任何人都看得到原始檔。
+
+## 4. 文章格式與 AI 可以做的修改
+
+```yaml
+---
+title: 文章標題
+date: 2026-12-16
+tags:
+  - devops/git
+  - obsidian
+description: 一句話摘要
+draft: false
+---
+```
+
+- `tags` 2–3 個，必須在 `wiki/tags.md` 字典裡；用 `/` 表示階層
+- `draft: true` 的文章不會被建置
+
+AI 對 `content/posts/` 只能做：
+1. 補齊或修正 frontmatter（`tags`、作者沒寫的 `description`）
+2. 加上**文章之間**的連結：`[[另一篇文章]]`。**不可以連到 wiki**（wiki 不公開，網站上會變成斷連結）。只能加 `[[ ]]`，一個字都不能改；同一篇只連第一次出現；程式碼區塊內不加
+3. 維護文末延伸閱讀區塊（只改標記之間）：
+   ```markdown
+   <!-- related:start -->
+   ## 延伸閱讀
+   - [[另一篇文章]] — 為什麼相關（一句話）
+   <!-- related:end -->
+   ```
+4. 作者明確要求的其他修改（例如遮蔽個資、移除失效連結）
+
+`content/index.md`：只更新 `<!-- latest:start -->` 與 `<!-- latest:end -->` 之間的區塊（最新 5 篇已審查、`draft: false` 的文章）。
+
+## 5. Wiki 頁面
+
+- 一個概念一頁，用自己的話寫，不整段照抄
+- 每頁都要註明出處：哪篇文章、哪份 raw 資料（書名或網址）
+- 概念頁可以連到文章（`## 出現在`），文章**不**連回概念頁
+- 每次新增或修改頁面：更新 `wiki/index.md`，並在 `wiki/log.md` 追加 `## [YYYY-MM-DD] 動作 | 對象`
+- 標籤：新增前先查 `wiki/tags.md`；發現同義標籤時選定一個正式名稱、記下別名、統一所有文章
+
+## 6. 發文流程（Prompt B）
+
+1. **寫**：作者在 Obsidian 用「文章」模板寫在 `content/posts/`
+2. **整理**：AI 補 frontmatter、加文章間連結、更新延伸閱讀
+3. **更新 wiki**：抽出 3–8 個概念，更新或新增概念頁、`index.md`、`log.md`
+4. **安全檢查**（發布前檢查清單）：
+   - 搜尋文章與圖片：數字 ID、email、Windows 使用者名稱、本機路徑、金鑰
+   - 圖片有沒有拍到不該公開的畫面
+   - 沒有連到 wiki、private、raw 的連結；沒有斷連結
+   - 沒有講義原文或作業內容
+5. **本機建置**：`npx quartz build`，確認成功；需要時 `npx quartz build --serve` 預覽
+6. **Commit（不 push）**：只 add 這次審查過的檔案，commit 後提供審查報告（改了哪些檔案、diff、檢查結果）
+7. **作者審查**：作者提出修改 → AI 修改原始文章 → 建立新的 commit（仍然不 push）
+8. **Push**：只有在作者明確回覆 OK 之後才 push，接著確認 GitHub Actions 與網站
+
+## 7. 存檔（Git）規則
+
+- **一個 commit 只做一件事**（atomic commit）
+- commit 訊息用英文 Conventional Commits，例如 `docs: ...`、`feat: ...`、`fix: ...`、`chore: ...`
+- **絕對不用 `git add .` 或 `git add -A`**：逐一指定檔案，commit 前檢查 `git diff --staged --name-only` 和 staged diff
+- 要撤銷已發布的變更用 `git revert`，不要刪除或改寫已 push 的歷史，不要 force push
+- push 前一定先告訴作者、等作者同意
+- **禁止 `npx quartz sync`**：它會自動 commit 並 push，跳過審查
+- 不要執行 `private/archive/` 裡的舊腳本（`setup.ps1` 會強制刪除 content，`upload-post.bat` 會無審查直接 push）
+- 會造成資料遺失的指令（`reset --hard`、`clean`、`checkout -f`、`branch -D`）需要作者明確同意
+
+## 8. 工作流程
+
+- **ingest**：作者說「整理 content/posts/xxx.md」或 `/ingest` → 依第 5、6 節處理，回報新增／更新了哪些頁面與標籤，以及不確定、需要作者決定的地方
+- **ingest-raw**：整理 `raw/` 新資料 → 建立 `wiki/sources/` 摘要（註明出處），併入概念頁
+- **query**：先讀 `wiki/index.md` 找相關頁面，再回答並附上 `[[頁面]]` 出處；有長期價值時問作者要不要存成 wiki 頁面
+- **lint**：列出斷連結、孤兒頁、不在字典裡的標籤、同義標籤、2 篇以上文章提到卻沒有概念頁的概念、缺 `title`／`date`／`tags` 的文章、互相矛盾的說法、文章連到 wiki 的連結 → 先回報，問作者要修哪些
+
+## 9. 本機建置與發布
+
+- 預覽：`npx quartz build --serve`，開瀏覽器到終端機顯示的網址
+- 建置：`npx quartz build`（輸出在 `public/`，已被 .gitignore 忽略）
+- 發布：作者同意後 `git push`；GitHub Actions 自動建置並部署
