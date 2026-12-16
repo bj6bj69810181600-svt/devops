@@ -56,3 +56,12 @@ public/
 node_modules/
 *.log
 Thumbs.db
+
+# --- Quartz upstream .gitignore (merged 2026-12-16; upstream's own '.gitignore' line intentionally omitted) ---
+.obsidian
+private/
+prof
+.replit
+replit.nix
+quartz/cli/tui/dist/
+.turbo/

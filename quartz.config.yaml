@@ -5,3 +5,10 @@ configuration:
   locale: zh-TW
   # 網站網址（不含 https://）。repo 網站會放在 /devops 子路徑下，必須寫對，側邊欄連結才不會 404
   baseUrl: bj6bj69810181600-svt.github.io/devops
+  # 不建置成網站的資料夾（雙重保險：這些資料夾本來就在 content/ 外）
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - raw
+    - wiki
