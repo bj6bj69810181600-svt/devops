@@ -14,7 +14,7 @@ draft: false
 | 課程名稱 | Devops |
 | 學習主題 | 用 Git 把本地資料夾的檔案上傳到 GitHub 儲存庫 |
 | 日期 | 2026-12-14 |
-| 本地資料夾 | `C:\Users\TMP-214\Desktop\devops` |
+| 本地資料夾 | `C:\Users\<使用者名稱>\Desktop\devops` |
 | GitHub 帳號 | `bj6bj69810181600-svt` |
 | 本次上傳的檔案 | 這份學習歷程：`content/posts/git-upload-workflow.md` |
 
@@ -70,7 +70,7 @@ flowchart LR
 - **2-2 設定身分**：
   ```
   git config --global user.name "bj6bj69810181600-svt"
-  git config --global user.email "368871666+bj6bj69810181600-svt@users.noreply.github.com"
+  git config --global user.email "<數字ID>+bj6bj69810181600-svt@users.noreply.github.com"
   git config --global --list
   ```
 - **2-3 登入**：
@@ -94,7 +94,7 @@ flowchart LR
 - **準備**：先放好 `.gitignore`（不上傳清單），讓 `private/`、`raw/` 這些私人資料不會被上傳。
 - **指令**：
   ```
-  cd C:\Users\TMP-214\Desktop\devops
+  cd C:\Users\<使用者名稱>\Desktop\devops
   git init
   git status
   ```
