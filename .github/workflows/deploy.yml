@@ -1,6 +1,8 @@
 # Official Quartz v5 GitHub Pages workflow (https://quartz.jzhao.xyz/hosting#github-pages)
 # Adjusted for this repo: deploys from `main` (upstream example uses `v5`) and
-# allows manual runs from the Actions tab.
+# allows manual runs from the Actions tab. Quartz is started with `node` because
+# quartz/bootstrap-cli.mjs is stored without the executable bit (100644) when
+# committed from Windows, and `npx quartz` would fail with "Permission denied" on Linux.
 name: Deploy Quartz site to GitHub Pages
 
 on:
@@ -45,9 +47,9 @@ jobs:
       - name: Install Dependencies
         run: npm ci
       - name: Install Quartz plugins
-        run: npx quartz plugin install
+        run: node quartz/bootstrap-cli.mjs plugin install
       - name: Build Quartz
-        run: npx quartz build
+        run: node quartz/bootstrap-cli.mjs build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
