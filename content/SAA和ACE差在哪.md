@@ -15,3 +15,4 @@ SAA 考架構取捨；ACE 考在 Google Cloud 上部署和維運。
 
 照角色選：工程師先 SAA，公司用 Google Cloud 先 ACE。
 ```
+測試用，等一下拿掉
