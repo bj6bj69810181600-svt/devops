@@ -196,7 +196,7 @@ git push
 | `LF will be replaced by CRLF` | Windows 和 Linux 的換行字元不同，git 提醒會自動轉換；不是錯誤 |
 | GitHub 網頁顯示 **404** | 這個網址沒有東西，通常是儲存庫還沒建立，或名稱打錯 |
 | `Repository not found` | push 時找不到遠端儲存庫，同上 |
-| `rejected ... fetch first` | 遠端有本機沒有的版本（例如建立時勾了 README），要先 pull |
+| `rejected ... fetch first` | 遠端有本機沒有的版本（例如建立時勾了 README）。先 `git fetch`，再用 `git status` 或 `git log --oneline --graph --all` 看本地與遠端是否分岔：只有遠端多了新版本，就用 `git pull --ff-only`；兩邊都有新版本（分岔），先看清楚差異，再決定用 merge 或 rebase 整合，不要直接 force push |
 
 ---
 
