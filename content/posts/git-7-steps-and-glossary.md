@@ -213,5 +213,4 @@ git push                          之後的上傳
 <!-- related:start -->
 ## 延伸閱讀
 - [[git-upload-workflow]] — 實際操作這 7 個步驟的學習紀錄
-- [[course-learning-portfolio]] — 課程學習歷程總覽
 <!-- related:end -->
