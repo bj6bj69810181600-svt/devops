@@ -1,27 +1,35 @@
 # 部落格 + LLM Wiki 協作規則
 
-這份檔案是給 AI 代理（Claude Code、Codex、Cursor 等）看的工作守則。
+這份檔案是所有 AI（Claude、Codex、ChatGPT 等）共用的唯一主要規則來源。其他規範檔只補充細節，不另立規則。
+
+開工前依序讀：這份 → `KNOWLEDGE_BASE.md`（處理知識庫、教材或匯入資料時）→ `wiki/handoff.md`（誰正在改什麼）。
 作者負責學習與寫文章；AI 是圖書館員與實作助手：整理資料、維護私人 wiki、協助發文與檢查。
+知識庫（`kb/`）的教學筆記由 AI 撰寫、作者審查，細節見 `KNOWLEDGE_BASE.md`。
 
 - 網站：Quartz v5 把 `content/` 建置成 HTML，經 GitHub Actions 部署到 GitHub Pages
   （https://bj6bj69810181600-svt.github.io/devops/）
 - Obsidian vault：**整個 devops 資料夾**
-- GitHub repo 是**公開**的：任何被 commit 並 push 的檔案，任何人都看得到
+- **公開 repo**：這個資料夾本身的 GitHub repo。任何被 commit 並 push 的檔案，任何人都看得到
+- **私人 repo**：只存放 `wiki/` 的另一個獨立 repo，有自己的 Git 紀錄，和公開 repo 互不包含。建立與上傳由作者確認後才進行
+- 本檔沒有特別說明時，「commit」「push」「分支」都指公開 repo
 
 ## 1. 三層資料夾
 
 | 路徑 | 用途 | 擁有者 | 公開？ | AI 可以做什麼 |
 |---|---|---|---|---|
-| `raw/` | 原始素材：講義、原始筆記、截圖、實作紀錄、作業、匯出 PDF | 作者 | ❌ 不進 Git | **只收不改**：可以讀、可以新增實作紀錄，不修改作者放入的原始檔 |
-| `wiki/` | 私人知識庫：一個概念一頁，跨課程共用 | AI | ❌ 不進 Git | 建立、更新、整理；每頁註明出處 |
+| `raw/` | 原始素材：講義、原始筆記、截圖、實作紀錄、作業、匯出 PDF | 作者 | ❌ 不進公開 repo | **只收不改**：可以讀、可以新增實作紀錄，不修改作者放入的原始檔 |
+| `raw/imports/` | 其他 AI 產出的資料與對話紀錄匯入區 | 作者 | ❌ 不進公開 repo | 可以新增匯入檔；已匯入的檔案不修改，整理結果寫到 `wiki/` |
+| `wiki/` | 私人知識庫：一個概念一頁，跨課程共用 | AI | ❌ 不進公開 repo | 建立、更新、整理；每頁註明出處 |
+| `wiki/kb/` | 私人知識庫筆記：撰寫中、待審查、不可公開 | AI | ❌ 不進公開 repo | 依 `KNOWLEDGE_BASE.md` 撰寫與整理 |
+| `content/kb/` | 作者確認可公開的知識庫文章 | AI 撰寫、作者審查 | ✅ 建置成網站 | 作者同意公開後才能從 `wiki/kb/` 移入；之後的修改也要經作者審查 |
 | `content/` | 公開文章與首頁 | 作者 | ✅ 建置成網站 | 只能做第 4 節允許的修改 |
-| `private/` | 私人草稿（`drafts/`）、舊腳本封存（`archive/`） | 作者 | ❌ 不進 Git | 不讀、不引用，除非作者要求 |
+| `private/` | 私人草稿（`drafts/`）、舊腳本封存（`archive/`） | 作者 | ❌ 不進公開 repo | 不讀、不引用，除非作者要求 |
 | `templates/` | Obsidian 模板 | 作者 | Git 追蹤，但不建置成網站 | 不要動 |
 | `content/attachments/` | 公開文章用的圖片 | 作者 | ✅ | 不要刪除 |
 
-`raw/` 子資料夾：`materials/`（老師講義）、`screenshots/`（原始截圖）、`lab-records/`（實作紀錄）、`exports/`（文章匯出 PDF）、`assignments/`（小測驗與作業）。
+`raw/` 子資料夾：`materials/`（老師講義）、`screenshots/`（原始截圖）、`lab-records/`（實作紀錄）、`exports/`（文章匯出 PDF）、`assignments/`（小測驗與作業）、`imports/`（AI 對話與產出匯入區）。
 
-`wiki/` 結構：`index.md`（所有頁面目錄）、`log.md`（只往後追加的維護日誌）、`tags.md`（標籤字典）、`concepts/`、`sources/`。
+`wiki/` 結構：`index.md`（所有頁面目錄）、`log.md`（只往後追加的維護日誌）、`tags.md`（標籤字典）、`concepts/`、`kb/`（知識庫筆記）、`sources/`（`index.md` 是來源索引與處理進度，另放來源摘要）、`learning/`（個人提問、錯誤紀錄、掌握程度）、`handoff.md`（AI 工作交接）。
 
 Quartz 程式碼（`quartz/`、`quartz.config.yaml`、`package.json` 等）、`.github/workflows/`：除非作者要求，不要修改。
 
@@ -34,9 +42,9 @@ Quartz 程式碼（`quartz/`、`quartz.config.yaml`、`package.json` 等）、`.
 
 ## 3. 絕對不能公開的內容
 
-以下內容不得出現在 `content/`，也不得被 commit：
+以下內容不得出現在 `content/`，也不得 commit 到公開 repo：
 
-- `raw/`、`wiki/`、`private/` 的任何檔案
+- `raw/`、`wiki/`、`private/` 的任何檔案（包含匯入的私人對話、學習紀錄、未審核筆記）
 - 老師的課程講義（含浮水印的 PDF）、講義原文
 - 小測驗、作業
 - 未遮蔽的截圖（例如拍到視訊會議、瀏覽器分頁、桌面、通知）
@@ -44,6 +52,10 @@ Quartz 程式碼（`quartz/`、`quartz.config.yaml`、`package.json` 等）、`.
 - 金鑰、密碼、token、`.env`、憑證檔
 
 GitHub 公開帳號名稱和網站網址可以保留。
+
+以上內容不得推送到公開 repo 的**任何分支**，練習分支和未合併的 PR 也算公開。
+
+以下內容連私人 repo 也不上傳：老師講義、原始作業、完整的 ChatGPT 對話匯出、憑證與金鑰、還沒檢查過敏感資訊的檔案。
 
 **HTML 註解（`<!-- -->`）不是隱私保護**：註解內容一樣會被 commit 到公開 GitHub，任何人都看得到原始檔。
 
@@ -64,7 +76,7 @@ draft: false
 - `tags` 2–3 個，必須在 `wiki/tags.md` 字典裡；用 `/` 表示階層
 - `draft: true` 的文章不會被建置
 
-AI 對 `content/posts/` 只能做：
+AI 對 `content/posts/` 只能做（`kb/` 不受此限，依 `KNOWLEDGE_BASE.md`）：
 1. 補齊或修正 frontmatter（`tags`、作者沒寫的 `description`）
 2. 加上**文章之間**的連結：`[[另一篇文章]]`。**不可以連到 wiki**（wiki 不公開，網站上會變成斷連結）。只能加 `[[ ]]`，一個字都不能改；同一篇只連第一次出現；程式碼區塊內不加
 3. 維護文末延伸閱讀區塊（只改標記之間）：
@@ -88,6 +100,8 @@ AI 對 `content/posts/` 只能做：
 
 ## 6. 發文流程（Prompt B）
 
+適用 `content/posts/`。知識庫文章先走 `KNOWLEDGE_BASE.md` 第 6 節，公開時再做下面第 4～8 步。
+
 1. **寫**：作者在 Obsidian 用「文章」模板寫在 `content/posts/`
 2. **整理**：AI 補 frontmatter、加文章間連結、更新延伸閱讀
 3. **更新 wiki**：抽出 3–8 個概念，更新或新增概念頁、`index.md`、`log.md`
@@ -108,13 +122,18 @@ AI 對 `content/posts/` 只能做：
 - **絕對不用 `git add .` 或 `git add -A`**：逐一指定檔案，commit 前檢查 `git diff --staged --name-only` 和 staged diff
 - 要撤銷已發布的變更用 `git revert`，不要刪除或改寫已 push 的歷史，不要 force push
 - push 前一定先告訴作者、等作者同意
+- 私人 repo 只在 `wiki/` 資料夾內操作。執行 Git 指令前先用 `git rev-parse --show-toplevel` 確認目前是哪一個 repo
+- 私人 repo 不可改成公開，它的分支和 commit 不可推到公開 repo
+- 不用 `git add -f` 把被忽略的檔案加入公開 repo
 - **禁止 `npx quartz sync`**：它會自動 commit 並 push，跳過審查
 - 不要執行 `private/archive/` 裡的舊腳本（`setup.ps1` 會強制刪除 content，`upload-post.bat` 會無審查直接 push）
 - 會造成資料遺失的指令（`reset --hard`、`clean`、`checkout -f`、`branch -D`）需要作者明確同意
 
 ## 8. 工作流程
 
+- **kb**：作者提供教材或要求寫知識庫筆記 → 先讀 `KNOWLEDGE_BASE.md`，提出拆分方式，作者確認後才撰寫
 - **ingest**：作者說「整理 content/posts/xxx.md」或 `/ingest` → 依第 5、6 節處理，回報新增／更新了哪些頁面與標籤，以及不確定、需要作者決定的地方
+- **import**：`raw/imports/` 有新資料 → 依 `KNOWLEDGE_BASE.md` 第 7 節分類、去重、檢查、整合到 `wiki/kb/`，不直接發布
 - **ingest-raw**：整理 `raw/` 新資料 → 建立 `wiki/sources/` 摘要（註明出處），併入概念頁
 - **query**：先讀 `wiki/index.md` 找相關頁面，再回答並附上 `[[頁面]]` 出處；有長期價值時問作者要不要存成 wiki 頁面
 - **lint**：列出斷連結、孤兒頁、不在字典裡的標籤、同義標籤、2 篇以上文章提到卻沒有概念頁的概念、缺 `title`／`date`／`tags` 的文章、互相矛盾的說法、文章連到 wiki 的連結 → 先回報，問作者要修哪些
@@ -124,3 +143,36 @@ AI 對 `content/posts/` 只能做：
 - 預覽：`npx quartz build --serve`，開瀏覽器到終端機顯示的網址
 - 建置：`npx quartz build`（輸出在 `public/`，已被 .gitignore 忽略）
 - 發布：作者同意後 `git push`；GitHub Actions 自動建置並部署
+
+## 10. 多 AI 協作
+
+| AI | 主要工作 | 可寫入的位置 |
+|---|---|---|
+| Claude、Codex | 整理教材與匯入資料、撰寫 `wiki/kb/`、檢查、建立分支與 PR | 依第 1 節 |
+| ChatGPT | 整理歷史對話，產出匯入檔與圖表 | 由作者存入 `raw/imports/` |
+
+**開工**
+
+1. 讀 `wiki/handoff.md` 的「進行中」。要改的檔案已被登記，就換別的工作或問作者。
+2. 在「進行中」加一列：AI 名稱、分支、要改的檔案、開始時間。登記後才修改。
+3. 改共用檔（`AGENTS.md`、`KNOWLEDGE_BASE.md`、`wiki/index.md`、`wiki/tags.md`、`wiki/sources/index.md`、`wiki/learning/`）前重讀一次最新內容，只改自己需要的行，不整份覆寫。
+
+**收工**
+
+1. 移除自己在「進行中」的列，把未完成的工作寫進「待辦」，寫清楚做到哪裡、下一步、需要作者決定什麼。
+2. 在 `wiki/log.md` 追加一筆，標明是哪個 AI。
+
+超過 24 小時沒更新的登記，先問作者，不要自行接手。
+
+**分支**
+
+- 公開檔案的修改都用分支：`claude/<主題>`、`codex/<主題>`，經 PR 由作者合併，不直接改 `main`。
+- 同一個資料夾一次只有一個 AI 切換分支。別人有登記時不要 `git switch`，因為會連帶換掉對方看到的檔案。
+- 公開 repo 的分支**保護不到** `raw/` 和 `wiki/`。`wiki/` 的私人 repo 建立後，可以在私人 repo 用同樣的分支規則；`raw/` 只能靠交接登記避免衝突。
+- 在雲端執行、看不到 `raw/` 和 `wiki/` 的 AI，不要處理需要這些資料的工作。
+- 不修改另一個 AI 的分支，除非作者要求。
+
+**個人學習資料**
+
+- 學習掌握程度只由作者確認。AI 完成筆記或示範，不等於作者已經學會。
+- 不代寫心得，不把 AI 的操作寫成作者的操作。
