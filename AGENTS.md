@@ -4,13 +4,13 @@
 
 開工前依序讀：這份 → `KNOWLEDGE_BASE.md`（處理知識庫、教材或匯入資料時）→ `wiki/handoff.md`（誰正在改什麼）。
 作者負責學習與寫文章；AI 是圖書館員與實作助手：整理資料、維護私人 wiki、協助發文與檢查。
-知識庫（`kb/`）的教學筆記由 AI 撰寫、作者審查，細節見 `KNOWLEDGE_BASE.md`。
+私人知識庫（`wiki/`）由 AI 自主維護：AI 撰寫、查證、互相審查，再批次回報，作者不必逐篇審核。公開前才需要作者審查。細節見 `KNOWLEDGE_BASE.md`。
 
 - 網站：Quartz v5 把 `content/` 建置成 HTML，經 GitHub Actions 部署到 GitHub Pages
   （https://bj6bj69810181600-svt.github.io/devops/）
 - Obsidian vault：**整個 devops 資料夾**
 - **公開 repo**：這個資料夾本身的 GitHub repo。任何被 commit 並 push 的檔案，任何人都看得到
-- **私人 repo**：只存放 `wiki/` 的另一個獨立 repo，有自己的 Git 紀錄，和公開 repo 互不包含。建立與上傳由作者確認後才進行
+- **私人 repo**：`devops-wiki-private`，內容就是 `wiki/`，有自己的 Git 紀錄，和公開 repo 互不包含。操作步驟見它的 `README.md`
 - 本檔沒有特別說明時，「commit」「push」「分支」都指公開 repo
 
 ## 1. 三層資料夾
@@ -121,8 +121,9 @@ AI 對 `content/posts/` 只能做（`kb/` 不受此限，依 `KNOWLEDGE_BASE.md`
 - commit 訊息用英文 Conventional Commits，例如 `docs: ...`、`feat: ...`、`fix: ...`、`chore: ...`
 - **絕對不用 `git add .` 或 `git add -A`**：逐一指定檔案，commit 前檢查 `git diff --staged --name-only` 和 staged diff
 - 要撤銷已發布的變更用 `git revert`，不要刪除或改寫已 push 的歷史，不要 force push
-- push 前一定先告訴作者、等作者同意
-- 私人 repo 只在 `wiki/` 資料夾內操作。執行 Git 指令前先用 `git rev-parse --show-toplevel` 確認目前是哪一個 repo
+- 公開 repo：push 到 `main` 或合併 PR 前，一定先告訴作者、等作者同意。分支先通過第 3 節檢查，才能 push 並開 PR
+- 私人 repo：AI 可以自行 commit、push 和合併，不必逐次詢問，但一樣不改寫歷史、不 force push
+- 本機的私人 repo 只在 `wiki/` 資料夾內操作。執行 Git 指令前先用 `git rev-parse --show-toplevel` 確認目前是哪一個 repo
 - 私人 repo 不可改成公開，它的分支和 commit 不可推到公開 repo
 - 不用 `git add -f` 把被忽略的檔案加入公開 repo
 - **禁止 `npx quartz sync`**：它會自動 commit 並 push，跳過審查
@@ -131,12 +132,13 @@ AI 對 `content/posts/` 只能做（`kb/` 不受此限，依 `KNOWLEDGE_BASE.md`
 
 ## 8. 工作流程
 
-- **kb**：作者提供教材或要求寫知識庫筆記 → 先讀 `KNOWLEDGE_BASE.md`，提出拆分方式，作者確認後才撰寫
+- **kb**：作者提供教材或要求寫知識庫筆記 → 先讀 `KNOWLEDGE_BASE.md`，依第 6 節拆分、撰寫、檢查，完成後批次回報
 - **ingest**：作者說「整理 content/posts/xxx.md」或 `/ingest` → 依第 5、6 節處理，回報新增／更新了哪些頁面與標籤，以及不確定、需要作者決定的地方
-- **import**：`raw/imports/` 有新資料 → 依 `KNOWLEDGE_BASE.md` 第 7 節分類、去重、檢查、整合到 `wiki/kb/`，不直接發布
+- **import**：有新的 AI 對話或學習紀錄 → 依 `KNOWLEDGE_BASE.md` 第 7 節分類、去重、檢查、整合到 `wiki/kb/`，不直接發布
+- **review**：`wiki/handoff.md` 的「待交叉審查」有筆記 → 由撰寫者以外的 AI 依 `KNOWLEDGE_BASE.md` 第 12 節審查
 - **ingest-raw**：整理 `raw/` 新資料 → 建立 `wiki/sources/` 摘要（註明出處），併入概念頁
 - **query**：先讀 `wiki/index.md` 找相關頁面，再回答並附上 `[[頁面]]` 出處；有長期價值時問作者要不要存成 wiki 頁面
-- **lint**：列出斷連結、孤兒頁、不在字典裡的標籤、同義標籤、2 篇以上文章提到卻沒有概念頁的概念、缺 `title`／`date`／`tags` 的文章、互相矛盾的說法、文章連到 wiki 的連結 → 先回報，問作者要修哪些
+- **lint**：列出斷連結、孤兒頁、不在字典裡的標籤、同義標籤、2 篇以上文章提到卻沒有概念頁的概念、缺 `title`／`date`／`tags` 的文章、互相矛盾的說法、文章連到 wiki 的連結 → `wiki/` 內的問題直接修好再回報；`content/` 的問題先回報，問作者要修哪些
 
 ## 9. 本機建置與發布
 
@@ -149,11 +151,13 @@ AI 對 `content/posts/` 只能做（`kb/` 不受此限，依 `KNOWLEDGE_BASE.md`
 | AI | 主要工作 | 可寫入的位置 |
 |---|---|---|
 | Claude、Codex | 整理教材與匯入資料、撰寫 `wiki/kb/`、檢查、建立分支與 PR | 依第 1 節 |
-| ChatGPT | 整理歷史對話，產出匯入檔與圖表 | 由作者存入 `raw/imports/` |
+| ChatGPT | 整理歷史對話、撰寫與交叉審查 `wiki/` 筆記 | 取得作者授權後，直接寫入私人 repo；公開 repo 只開分支與 PR |
+
+作者不負責在 AI 之間搬運檔案。`wiki/` 以私人 repo 的 `main` 為準，本機的 `wiki/` 是它的副本。
 
 **開工**
 
-1. 讀 `wiki/handoff.md` 的「進行中」。要改的檔案已被登記，就換別的工作或問作者。
+1. 取得私人 repo `main` 的最新版本，再讀 `wiki/handoff.md` 的「進行中」。要改的檔案已被登記，就換別的工作或問作者。
 2. 在「進行中」加一列：AI 名稱、分支、要改的檔案、開始時間。登記後才修改。
 3. 改共用檔（`AGENTS.md`、`KNOWLEDGE_BASE.md`、`wiki/index.md`、`wiki/tags.md`、`wiki/sources/index.md`、`wiki/learning/`）前重讀一次最新內容，只改自己需要的行，不整份覆寫。
 
@@ -161,16 +165,29 @@ AI 對 `content/posts/` 只能做（`kb/` 不受此限，依 `KNOWLEDGE_BASE.md`
 
 1. 移除自己在「進行中」的列，把未完成的工作寫進「待辦」，寫清楚做到哪裡、下一步、需要作者決定什麼。
 2. 在 `wiki/log.md` 追加一筆，標明是哪個 AI。
+3. 推送到私人 repo，確認自動檢查通過；失敗就立刻修好。
 
-超過 24 小時沒更新的登記，先問作者，不要自行接手。
+超過 24 小時沒更新的登記視為失效，可以接手：先看私人 repo 最近的 commit，再在「待辦」註明接手原因。
 
 **分支**
 
 - 公開檔案的修改都用分支：`claude/<主題>`、`codex/<主題>`，經 PR 由作者合併，不直接改 `main`。
 - 同一個資料夾一次只有一個 AI 切換分支。別人有登記時不要 `git switch`，因為會連帶換掉對方看到的檔案。
-- 公開 repo 的分支**保護不到** `raw/` 和 `wiki/`。`wiki/` 的私人 repo 建立後，可以在私人 repo 用同樣的分支規則；`raw/` 只能靠交接登記避免衝突。
-- 在雲端執行、看不到 `raw/` 和 `wiki/` 的 AI，不要處理需要這些資料的工作。
+- 私人 repo：小修改直接進 `main`；移動、刪除或大幅改寫既有頁面時用分支與 PR，自動檢查通過後 AI 可以自行合併。
+- 公開 repo 的分支**保護不到** `raw/` 和 `wiki/`；`raw/` 只能靠交接登記避免衝突。
+- 在雲端執行的 AI 透過私人 repo 讀寫 `wiki/`；看不到 `raw/` 時，不要處理需要原始素材的工作。
 - 不修改另一個 AI 的分支，除非作者要求。
+
+**一定要先問作者的事**
+
+- 任何公開：把筆記移到 `content/`、推送到公開 repo 的 `main`、合併公開 repo 的 PR、修改網站或部署設定
+- 把私人 repo 改成公開、新增能存取它的人或工具
+- 刪除作者寫的內容，或執行第 7 節會造成資料遺失的指令
+- 發現已上傳的憑證或個資：立刻停止並告訴作者，由作者先撤銷憑證
+
+**批次回報**
+
+其他私人維護工作不逐篇詢問。每完成一批，用一則訊息回報：新增與修改了哪些筆記、檢查與交叉審查結果、待確認事項，以及需要作者做的事（沒有就寫沒有）。
 
 **個人學習資料**
 
