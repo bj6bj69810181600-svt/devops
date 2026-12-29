@@ -1,4 +1,4 @@
-# DevOps 課程學習筆記（Obsidian + LLM Wiki + Quartz + GitHub Pages）
+# 網工班學習部落格（Obsidian + LLM Wiki + Quartz + GitHub Pages）
 
 網站：https://bj6bj69810181600-svt.github.io/devops/
 
@@ -56,7 +56,7 @@ devops/                 ← 用 Obsidian「開啟資料夾作為 vault」開這�
 
 | 項目 | 怎麼確認 | 應該看到 |
 |---|---|---|
-| 網站上線 | 開 https://bj6bj69810181600-svt.github.io/devops/ | 首頁標題「yenju 的 DevOps 學習筆記」與文章清單 |
+| 網站上線 | 開 https://bj6bj69810181600-svt.github.io/devops/ | 首頁標題「網工班學習部落格」與文章清單 |
 | 文章頁 | 點首頁的文章 | 內容、圖片正常，沒有斷連結 |
 | 標籤頁 | 點文章上的標籤 | 列出同標籤的文章 |
 | 搜尋 | 用網站搜尋框找「Git」 | 找到相關文章 |
