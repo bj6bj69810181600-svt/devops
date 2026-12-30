@@ -1,3 +1,4 @@
+import { renderHome } from "../a3/home"
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
@@ -431,6 +432,9 @@ export function renderPage(
   pageResources: StaticResources,
   transforms?: TreeTransform[] | PageTreeTransforms,
 ): string {
+  if (slug === "index" && cfg.baseUrl === "bj6bj69810181600-svt.github.io/devops") {
+    return renderHome(componentData)
+  }
   const root = transformPageContent(cfg, slug, componentData, transforms)
 
   // set componentData.tree to the edited html that has transclusions rendered

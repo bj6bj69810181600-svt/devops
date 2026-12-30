@@ -1,6 +1,8 @@
 # 部落格設定：從 Quartz 預設值出發，只寫要改的地方
 extends: default
 configuration:
+  # The standalone A3 index and Quartz pages use separate document layouts.
+  enableSPA: false
   pageTitle: yenju的網工班學習部落格
   locale: zh-TW
   # 網站網址（不含 https://）。repo 網站會放在 /devops 子路徑下，必須寫對，側邊欄連結才不會 404

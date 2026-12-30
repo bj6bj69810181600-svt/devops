@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>yenju的網工班學習部落格</title>
+    <meta name="description" content="yenju 的網工班實作與排錯紀錄，從網路到雲端維運。" />
+    <link rel="icon" href="./favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" href="./index.xml" />
+    <style>
+      @@css@@
+    </style>
+  </head>
+  <body data-slug="index">
+    <div id="sheet">
+      <header class="wrap">
+        <button class="brand" data-home>
+          <svg viewBox="0 0 36 36">
+            <path fill="#0a978d" d="m1 10 17-9 17 9-17 9Z" />
+            <path fill="#56cdb4" d="m1 15 17 9 17-9v6l-17 9L1 21Z" />
+            <path fill="#12394c" d="m1 25 17 9 17-9v4l-17 9L1 29Z" /></svg
+          ><span>yenju<em>.</em></span>
+        </button>
+        <nav>
+          <button data-home>文章</button><button id="jump">學習路線</button
+          ><button id="lookup" aria-label="搜尋文章">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 7 7" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div id="banner">
+          @@scene@@
+          <div class="wrap">
+            <small>NETWORK　/　CLOUD　/　DEVOPS</small>
+            <h1>yenju 的網工班學習部落格</h1>
+            <p>從網路到雲端，記下我怎麼動手做、找出問題，再驗證結果。</p>
+          </div>
+        </div>
+        <div class="wrap cols">
+          <div>
+            <input hidden type="search" aria-label="搜尋" placeholder="搜尋文章標題或關鍵字…" />
+            <div class="top">
+              <div class="tabs">@@tabs@@</div>
+              <div class="actions">
+                <button id="density" aria-pressed="false">純標題</button
+                ><select aria-label="排序">
+                  <option>最新發布</option>
+                  <option>學習順序</option>
+                </select>
+              </div>
+            </div>
+            <div id="items">@@items@@</div>
+            <p id="empty" role="status" hidden>沒有符合的文章，試試其他關鍵字或分類。</p>
+          </div>
+          <aside>
+            <section>
+              <small>ABOUT ME</small>
+              <h2 style="margin: 6px 0">嗨，我是 yenju</h2>
+              <p>
+                正在網工班練習網路工程與雲端維運。這裡收錄我的實作筆記，也記下卡關時試過的方法。
+              </p>
+              <a href="./關於我" style="display: block; margin-top: 10px; color: #00796e"
+                >關於我 →</a
+              >
+            </section>
+            <div id="road">
+              <h2>Docker 學習路線</h2>
+              @@route@@
+            </div>
+          </aside>
+        </div>
+      </main>
+      <footer class="wrap">© 2026 yenju<button id="up">回到頂端 ↑</button></footer>
+    </div>
+    <script>
+      @@js@@
+    </script>
+  </body>
+</html>
