@@ -1,5 +1,5 @@
 ---
-title: 網工班學習部落格
+title: yenju的網工班學習部落格
 date: 2026-12-16
 ---
 這裡記錄我在網工班的實作過程、遇到的問題和解決方法。這個網站由 GitHub Actions 自動建置，每次把文章 push 到 `main` 分支，就會自動部署到 GitHub Pages。
