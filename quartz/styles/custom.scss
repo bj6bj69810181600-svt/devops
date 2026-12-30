@@ -1,3 +1,88 @@
+@use "sass:list";
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Keep Quartz navigation, anchors, images, code tools and dark mode on full articles.
+:root:not([saved-theme="dark"]) {
+  --light: #fff;
+  --dark: #102f40;
+  --darkgray: #314c5a;
+  --secondary: #00796e;
+  --tertiary: #00695f;
+  --highlight: #e3f6f1;
+}
+body[data-slug] {
+  font-family: Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+  .article-title {
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .note-properties {
+    display: none;
+  }
+  .page-title {
+    font-size: 1.3rem;
+  }
+  main.center {
+    min-width: 0;
+  }
+  article {
+    font-size: 1.06rem;
+    line-height: 1.95;
+  }
+  article p,
+  article li {
+    line-height: 1.95;
+  }
+  article img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  article pre {
+    overflow-x: auto;
+    border-radius: 10px;
+  }
+  .table-container {
+    overflow-x: auto;
+  }
+}
+body[data-slug] article .image-embed {
+  display: block;
+  width: 100%;
+  img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// Reserve space before existing screenshots decode. Intrinsic dimensions take precedence.
+$screen-ratios: (
+  "2026-12-14-git-login-success.png": 913 402,
+  "2026-12-14-github-noreply-email.png": 1355 185,
+  "2026-12-17-docker-ps-a-safe.png": 923 189,
+  "2026-12-17-docker-rm-safe.png": 919 214,
+  "2026-12-17-docker-start-safe.png": 908 194,
+  "2026-12-17-docker-stop-safe.png": 917 241,
+  "bind.png": 905 340,
+  "bridge.png": 1338 398,
+  "build-cache.png": 922 665,
+  "exec.png": 929 690,
+  "npm-ci.png": 921 520,
+  "ports.png": 932 318,
+  "pull.png": 908 207,
+  "stages.png": 932 838,
+  "stopped.png": 897 286,
+  "tag.png": 924 263,
+  "two.png": 1641 312,
+);
+@each $file, $size in $screen-ratios {
+  article img[src$="/#{$file}"] {
+    aspect-ratio: auto #{list.nth($size, 1)} / #{list.nth($size, 2)};
+    object-fit: contain;
+  }
+}
