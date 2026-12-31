@@ -14,3 +14,10 @@ configuration:
     - .obsidian
     - raw
     - wiki
+
+# A4 supplies the brand and topic navigation. Keep Quartz's native toolbar.
+plugins:
+  - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/page-title"
+    enabled: false
