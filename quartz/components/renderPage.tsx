@@ -1,3 +1,4 @@
+import { SidebarBrand, TopicNavigation } from "../a4/Sidebar"
 import { renderHome } from "../a3/home"
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
@@ -474,7 +475,10 @@ export function renderPage(
                 beforeBody,
                 pageBody: Content,
                 afterBody,
-                left,
+                left:
+                  left.length && cfg.baseUrl === "bj6bj69810181600-svt.github.io/devops"
+                    ? [SidebarBrand, ...left, TopicNavigation]
+                    : left,
                 right,
                 footer,
                 sidebars: { left: sidebars?.left ?? "fit", right: sidebars?.right ?? "fit" },

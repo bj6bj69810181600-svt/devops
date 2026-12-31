@@ -1,0 +1,222 @@
+#quartz-body .sidebar.left:has(.a4-head) {
+  --a4-fill: color-mix(in srgb, var(--secondary) 4%, var(--light));
+  --a4-border: color-mix(in srgb, var(--secondary) 13%, var(--light));
+  gap: 16px;
+  padding: 36px 20px 16px;
+  background: var(--a4-fill);
+  border-right: 1px solid var(--a4-border);
+  margin-right: 22px;
+  height: 100dvh;
+  .a4-head {
+    padding: 0 10px;
+    a {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      color: var(--dark);
+      font:
+        bold 25px Arial,
+        sans-serif;
+      letter-spacing: -1px;
+    }
+    em {
+      color: var(--secondary);
+      font-style: normal;
+    }
+    small {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--darkgray);
+      letter-spacing: 0.05em;
+    }
+  }
+  #a4-open,
+  .a4-bar button {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--dark);
+    cursor: pointer;
+    padding: 10px;
+    align-items: center;
+  }
+  .search-button {
+    background: var(--light);
+    border: 1px solid var(--a4-border);
+    border-radius: 8px;
+  }
+  #a4-slot {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lightgray) transparent;
+  }
+  @media (max-width: 800px) {
+    position: sticky;
+    height: 60px;
+    padding: 0;
+    margin: 0;
+    gap: 4px;
+    background: var(--light);
+    border: 0;
+    border-bottom: 1px solid var(--a4-border);
+    .a4-head {
+      display: flex;
+      align-items: center;
+      padding: 0;
+      gap: 6px;
+    }
+    .a4-head small,
+    #a4-slot {
+      display: none;
+    }
+    .a4-head a {
+      font-size: 21px;
+      gap: 6px;
+    }
+    .a4-head svg {
+      width: 22px;
+    }
+    #a4-open,
+    .a4-bar button {
+      display: flex;
+    }
+    #a4-open {
+      margin-left: -9px;
+    }
+    .flex-component {
+      margin-left: auto;
+    }
+    .search-button {
+      width: 35px;
+      justify-content: center;
+      border: 0;
+      padding: 0;
+    }
+    .search-button p {
+      display: none;
+    }
+  }
+}
+#a4-nav {
+  display: block;
+  color: var(--dark);
+  font-size: 15px;
+  details {
+    background: none;
+    border: none;
+    margin: 3px 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .a4-line,
+  .a4-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 39px;
+    box-sizing: border-box;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-weight: 400;
+    line-height: 1.55;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    &:hover,
+    &:focus-visible {
+      background: var(--a4-border);
+      color: var(--secondary);
+    }
+  }
+  summary.a4-line {
+    font-weight: 650;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  small {
+    margin-left: auto;
+    color: var(--darkgray);
+    font-size: 12px;
+  }
+  details[open] summary svg:last-child {
+    transform: rotate(90deg);
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  .a4-label {
+    margin: 16px 10px 7px;
+    padding-top: 16px;
+    border-top: 1px solid var(--a4-border);
+    font-size: 12px;
+    letter-spacing: 0.13em;
+    color: var(--darkgray);
+  }
+  .a4-row {
+    color: var(--darkgray);
+    font-size: 14px;
+    padding-left: 16px;
+    span:first-child {
+      font: 12px monospace;
+      min-width: 18px;
+    }
+    span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+  }
+  [aria-current="page"] {
+    color: var(--secondary);
+    background: var(--highlight);
+    font-weight: 700;
+    &::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      margin-left: auto;
+      background: currentColor;
+    }
+  }
+  @media (max-width: 800px) {
+    .a4-line,
+    .a4-row {
+      min-height: 44px;
+    }
+  }
+}
+#a4-drawer {
+  margin: 0;
+  box-sizing: border-box;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(90vw, 318px);
+  max-width: 100%;
+  padding: 15px 16px 32px;
+  border: 0;
+  background: var(--light);
+  color: var(--dark);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  &::backdrop {
+    background: rgba(12, 37, 57, 0.42);
+  }
+  .a4-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--secondary);
+    margin: 0 0 12px 10px;
+  }
+}
+html:has(#a4-drawer[open]) {
+  overflow: hidden;
+}
